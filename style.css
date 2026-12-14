@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px Inter,system-ui,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.bg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.78vh;transform:translate(-50%,-50%);border:0}
+.shade{position:fixed;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:clamp(16px,4vw,40px);font-weight:800;font-size:18px}
+.ring{width:40px;height:40px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{position:fixed;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#ff4f9a,#ffb347);transition:width .3s}
+.play{display:none;font-family:Anton,Impact,sans-serif;font-size:clamp(26px,5vw,42px);color:#111;background:linear-gradient(#ffe08a,#ff9a3c);border:0;padding:12px 40px;border-radius:6px;cursor:pointer;box-shadow:0 6px 0 #8a2b5a;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.ready .load{display:none}.ready .play{display:inline-block}
+.load{display:flex;align-items:center;gap:14px}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);font-family:Anton,Impact,sans-serif;font-size:clamp(24px,5vw,44px);letter-spacing:.02em;cursor:pointer;z-index:5}
+#start span{animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+#rr{position:fixed;inset:0;display:none;background:#000;z-index:10}
+#rr.on{display:block}
+#rr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#rr h1{position:absolute;left:0;right:0;bottom:24px;margin:0;text-align:center;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,8vw,96px);text-shadow:0 4px 0 #000,0 0 30px #ff4f9a;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sign{position:fixed;left:clamp(16px,4vw,40px);bottom:clamp(16px,4vw,40px);font-size:13px;opacity:.6;z-index:4}
